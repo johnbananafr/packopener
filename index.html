@@ -361,11 +361,45 @@ footer{color:#5f687d;text-align:center;font-size:10px;letter-spacing:.12em;margi
  .tabs{grid-template-columns:repeat(4,1fr)}.tab{font-size:11px;letter-spacing:.02em}
  .price{font-size:16px}
 }
+/* ---------- club ---------- */
+.tabs{grid-template-columns:repeat(5,1fr)}
+.club-head{display:flex;gap:12px;align-items:stretch;flex-wrap:wrap;margin-bottom:14px}
+.club-name{flex:1;min-width:200px;padding:13px 16px}
+.club-name label{display:block;font-size:10px;font-weight:900;letter-spacing:.18em;color:var(--muted);margin-bottom:7px}
+.club-name .field{width:100%;max-width:none;text-align:left}
+.rating{padding:10px 14px;text-align:center;min-width:76px;display:flex;flex-direction:column;justify-content:center}
+.rating b{font:400 30px/1.2 var(--display)}
+.rating span{font-size:9px;font-weight:900;letter-spacing:.14em;color:var(--muted)}
+.rating.main{border-color:var(--gold);min-width:120px}.rating.main b{font-size:46px;color:var(--gold)}
+.club-layout{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:14px;align-items:start}
+.formation{display:flex;flex-direction:column;justify-content:space-around;gap:10px;padding:16px 8px;border-radius:18px;border:1px solid #2c5443;min-height:640px;background:
+ radial-gradient(circle at 50% 50%,transparent 0 62px,#ffffff2e 63px 65px,transparent 66px),
+ linear-gradient(#ffffff2e,#ffffff2e) center/100% 2px no-repeat,
+ repeating-linear-gradient(180deg,#14442f 0 10%,#103a28 10% 20%)}
+.line{display:flex;justify-content:space-evenly;gap:5px}
+.slot{width:23%;max-width:118px;padding:3px 2px 5px;border-radius:10px;background:#06100ccc;border:1px dashed #ffffff55;display:flex;flex-direction:column;align-items:center;min-width:0}
+.slot .face{width:100%;aspect-ratio:1/1;display:grid;place-items:center;font:400 34px var(--display);color:#ffffff66}
+.slot img,.bench-card img{width:100%;aspect-ratio:1/1;object-fit:contain;pointer-events:none}
+.slot b{font:400 14px var(--display);letter-spacing:.08em;color:var(--gold2)}
+.slot.filled{border-style:solid;border-color:#ffffff33;cursor:grab}
+.slot.can{border:2px solid var(--green);box-shadow:0 0 16px #34e08c88}
+.slot.chosen{border:2px solid var(--gold);box-shadow:0 0 18px #f4c65daa}
+.slot.over{background:#1d6b47}
+.bench{padding:14px}
+.bench h3{margin:0 0 3px;font-size:19px;letter-spacing:.08em}
+.bench-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(84px,1fr));gap:7px;margin-top:11px;max-height:540px;overflow:auto}
+.bench-card{--c:var(--blue);padding:4px 3px 6px;border-radius:9px;background:#0b0d14;border:1px solid var(--c);min-width:0;cursor:grab}
+.bench-card.rarity-B{--c:var(--purple)}.bench-card.rarity-A{--c:var(--gold)}
+.bench-card span{display:block;font-size:9px;font-weight:900;letter-spacing:.04em;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bench-card.used{opacity:.5}.bench-card.chosen{outline:3px solid var(--gold)}
+.remove-btn{margin-top:10px;width:100%}.remove-btn[hidden]{display:none}
+@media(max-width:860px){.club-layout{grid-template-columns:1fr}}
+@media(max-width:760px){.tabs{grid-template-columns:repeat(5,1fr)}.tab{font-size:10px;letter-spacing:0}.formation{min-height:500px;padding:10px 3px}.slot b{font-size:12px}.rating{flex:1;min-width:0}.rating.main{min-width:100px}}
 </style>
 </head>
 <body>
 <header class="topbar">
-  <div class="brand"><div class="crest" aria-hidden="true">JB</div><div> <span>BANANA</span><small>ULTIMATE DRAFT</small></div></div>
+  <div class="brand"><div class="crest" aria-hidden="true">JB</div><div>JOHN <span>BANANA</span><small>ULTIMATE DRAFT</small></div></div>
   <div class="balances"><div class="pill coins"><i class="coin" role="img" aria-label="Coins"></i><b id="coinBalance">0</b></div><div class="pill"><em style="font-style:normal">DRAFTS</em> <b id="balance" aria-label="Drafts available">20</b></div><button class="signin-btn" id="signInBtn" type="button">SIGN IN</button><button class="reset-btn" id="resetProgressBtn" type="button" title="Delete all saved game progress">RESET<span class="long"> PROGRESS</span></button></div>
 </header>
 <main class="shell">
@@ -373,6 +407,7 @@ footer{color:#5f687d;text-align:center;font-size:10px;letter-spacing:.12em;margi
   <nav class="tabs">
     <button class="tab active" data-view="draft"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2h12l-1 2 1 2v12l-1 2 1 2H6l1-2-1-2V6l1-2zm6 6-1.2 2.6-2.8.4 2 2-.5 2.9 2.5-1.4 2.5 1.4-.5-2.9 2-2-2.800-.4z"/></svg>DRAFT</button>
     <button class="tab" data-view="collection"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h8v8H3zm10 0h8v8h-8zM3 13h8v8H3zm10 0h8v8h-8z"/></svg>COLLECTION</button>
+    <button class="tab" data-view="club"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 4 5v6c0 5 3.4 9.3 8 11 4.600-1.700 8-6 8-11V5z"/></svg>CLUB</button>
     <button class="tab" data-view="market"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm0 4 1.8 3.8 4.2.5-3.1 2.9.8 4.1-3.7-2.1-3.7 2.1.8-4.1L6 10.3l4.2-.5z"/></svg>MARKET</button>
     <button class="tab" data-view="minigame"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 4 14h6l-1 8 9-12h-6z"/></svg>MINI-GAMES</button>
   </nav>
@@ -380,7 +415,7 @@ footer{color:#5f687d;text-align:center;font-size:10px;letter-spacing:.12em;margi
   <section class="view active" id="draft">
     <div class="draft-layout">
       <div class="panel pack-panel" id="packPanel">
-        <div class="pack-label"> BANANA PLAYER PACK</div>
+        <div class="pack-label">JOHN BANANA PLAYER PACK</div>
         <div class="pack-sub">1 PLAYER PER PACK · 1 DRAFT EACH</div>
         <div class="stage">
           <div class="pack-glow"></div>
@@ -431,6 +466,25 @@ footer{color:#5f687d;text-align:center;font-size:10px;letter-spacing:.12em;margi
     <div class="collection-grid" id="collectionGrid"></div>
   </section>
 
+  <section class="view" id="club">
+    <div class="club-head">
+      <div class="panel club-name"><label for="clubName">CLUB NAME</label><input class="field" id="clubName" maxlength="20" placeholder="NAME YOUR CLUB" autocomplete="off" spellcheck="false"></div>
+      <div class="panel rating main"><b id="clubOvr">–</b><span>CLUB OVR</span><span id="clubCount">0 / 11</span></div>
+      <div class="panel rating"><b id="attOvr">–</b><span>ATTACK</span></div>
+      <div class="panel rating"><b id="midOvr">–</b><span>MIDFIELD</span></div>
+      <div class="panel rating"><b id="defOvr">–</b><span>DEFENCE</span></div>
+    </div>
+    <div class="club-layout">
+      <div class="formation" id="formation"></div>
+      <div class="panel bench" id="bench">
+        <h3>YOUR PLAYERS</h3>
+        <div class="sub" id="benchHint" role="status"></div>
+        <button class="secondary remove-btn" id="removeBtn" type="button" hidden>REMOVE FROM TEAM</button>
+        <div class="bench-grid" id="benchGrid"></div>
+      </div>
+    </div>
+  </section>
+
   <section class="view" id="market">
     <div class="section-head"><div><h2>TRANSFER MARKET</h2><div class="sub">Buy any player with coins. To earn coins, tap a card you own in your Collection and sell it.</div></div></div>
     <div class="collection-grid" id="marketGrid"></div>
@@ -455,7 +509,7 @@ footer{color:#5f687d;text-align:center;font-size:10px;letter-spacing:.12em;margi
       <div class="result" id="penaltyResult" role="status">Choose a spot in the goal.</div>
     </div>
   </section>
-  <footer> BANANA • ULTIMATE DRAFT V1 • Progress saves automatically in this browser.</footer>
+  <footer>JOHN BANANA • ULTIMATE DRAFT V1 • Progress saves automatically in this browser.</footer>
 </main>
 
 <div class="walkout" id="walkout"><strong>WALKOUT!</strong><span id="walkoutSub">POOL A • ELITE PLAYER</span><div class="teaser"><b id="walkoutPos"></b><b id="walkoutOvr"></b></div></div>
@@ -508,7 +562,7 @@ const PLAYERS = [
  {id:"carter",name:"CARTER",ovr:122,pos:"ST",pool:"B",art:"carter.png"},
  {id:"monkey",name:"MONKEY",ovr:122,pos:"RW",pool:"B",art:"monkey.png"},
  {id:"speed",name:"SPEED",ovr:121,pos:"CAM",pool:"B",art:"speed.png"},
- {id:"john_banana",name:"JOHN BANANA",ovr:124,pos:"ST",pool:"A",art:"johnbanana.png",legendary:true},
+ {id:"john_banana",name:"JOHN BANANA",ovr:124,pos:"ST",pool:"A",art:"john banana.png",legendary:true},
  {id:"minifig",name:"MINIFIG",ovr:116,pos:"LM",pool:"C",art:"minifig.png"},
  {id:"caseoh",name:"CASEOH",ovr:118,pos:"CB",pool:"C",art:"caseoh.png"},
  {id:"kies",name:"KIES",ovr:117,pos:"LB",pool:"C",art:"kies.png"},
@@ -526,7 +580,7 @@ const PLAYERS = [
 ];
 const KEY="jb_ultimate_draft_v1";
 const DAILY=20;
-const fresh=()=>({free:DAILY,bonus:0,resetAt:Date.now()+86400000,bPity:0,aPity:0,collection:{},total:0,minigameWins:0,coins:0});
+const fresh=()=>({free:DAILY,bonus:0,resetAt:Date.now()+86400000,bPity:0,aPity:0,collection:{},total:0,minigameWins:0,coins:0,clubName:"",squad:{}});
 const PROFILE_KEY="jb_ultimate_draft_profile";
 let profile=localStorage.getItem(PROFILE_KEY)||"";
 const saveKey=()=>profile?`${KEY}::${profile}`:KEY;
@@ -568,6 +622,7 @@ function render(){
  document.getElementById("coinBalance").textContent=formatCoins(state.coins||0);
  renderCollection();
  renderMarket();
+ renderClub();
 }
 // ---------- coins ----------
 const M=1000000,B=1000*M;
@@ -630,7 +685,7 @@ function confirmCard(e){
  const {id,mode}=cardAction,p=PLAYERS.find(x=>x.id===id),qty=state.collection[id]||0,coins=state.coins||0;
  if(mode==="sell"){
   if(qty<1)return;
-  if(qty===1)delete state.collection[id];else state.collection[id]=qty-1;
+  if(qty===1){delete state.collection[id];if(state.squad)for(const s in state.squad)if(state.squad[s]===id)delete state.squad[s]}else state.collection[id]=qty-1;
   state.coins=coins+sellValue(p);save();
   toast(`Sold ${p.name} for ${formatCoins(sellValue(p))}`);tone(760,.2,"triangle",.06);
   if(qty===1)closeCard();else drawCard();
@@ -644,6 +699,93 @@ function confirmCard(e){
 function showBought(p){
  showReveal(p);
  document.getElementById("anotherBtn").hidden=true;
+}
+// ---------- club (3-4-3) ----------
+const MIDS=["CM","CAM","CDM"];
+const LINES=[
+ [["lw",["LW"]],["st",["ST"]],["rw",["RW"]]],
+ [["lm",["LM"]],["cm1",MIDS],["cm2",MIDS],["rm",["RM"]]],
+ [["cb1",["CB"]],["cb2",["CB"]],["cb3",["CB"]]],
+ [["gk",["GK"]]]
+];
+const SLOTS=Object.fromEntries(LINES.flat());
+let picked=null,clubKey=""; // picked = {slot} or {card}
+const squadId=slot=>{const id=(state.squad||{})[slot];return id&&state.collection[id]?id:null};
+const slotOf=id=>Object.keys(SLOTS).find(s=>squadId(s)===id);
+const fits=(id,slot)=>SLOTS[slot].includes(PLAYERS.find(p=>p.id===id).pos);
+const slotLabel=slot=>SLOTS[slot].length>1?"CM":SLOTS[slot][0];
+function placePlayer(id,slot){
+ picked=null;
+ if(!state.collection[id]||!fits(id,slot)){toast(`That player cannot play at ${slotLabel(slot)}`);renderClub();return}
+ const squad={...state.squad},from=slotOf(id),other=squadId(slot);
+ if(from)delete squad[from];
+ squad[slot]=id;
+ if(from&&other&&other!==id&&fits(other,from))squad[from]=other; // swap
+ state.squad=squad;save();tone(620,.12,"triangle",.04);
+}
+function removeFromSlot(slot){const squad={...state.squad};delete squad[slot];state.squad=squad;picked=null;save()}
+function makeDraggable(el,id){
+ el.draggable=true;
+ el.addEventListener("dragstart",e=>{e.dataTransfer.setData("text/plain",id);e.dataTransfer.effectAllowed="move"});
+}
+function acceptDrop(el,action){
+ el.addEventListener("dragover",e=>{e.preventDefault();el.classList.add("over")});
+ el.addEventListener("dragleave",()=>el.classList.remove("over"));
+ el.addEventListener("drop",e=>{e.preventDefault();el.classList.remove("over");const id=e.dataTransfer.getData("text/plain");if(PLAYERS.some(p=>p.id===id))action(id)});
+}
+function average(slots){
+ const list=slots.map(squadId).filter(Boolean).map(id=>PLAYERS.find(p=>p.id===id).ovr);
+ return list.length?Math.floor(list.reduce((a,b)=>a+b,0)/list.length):"–";
+}
+function renderClub(){
+ const name=document.getElementById("clubName");
+ if(document.activeElement!==name)name.value=state.clubName||"";
+ const key=JSON.stringify([state.squad,state.collection,picked]);
+ if(key===clubKey)return;
+ clubKey=key;
+ const all=Object.keys(SLOTS),filled=all.filter(squadId).length;
+ document.getElementById("clubOvr").textContent=average(all);
+ document.getElementById("clubCount").textContent=`${filled} / 11`;
+ ["att","mid","def"].forEach((n,i)=>document.getElementById(n+"Ovr").textContent=average(LINES.slice(i,i===2?4:i+1).flat().map(s=>s[0])));
+ const pitch=document.getElementById("formation");pitch.innerHTML="";
+ LINES.forEach(line=>{
+  const row=document.createElement("div");row.className="line";
+  line.forEach(([slot])=>{
+   const id=squadId(slot),p=PLAYERS.find(x=>x.id===id),el=document.createElement("button");
+   el.type="button";el.dataset.slot=slot;
+   el.className="slot"+(p?" filled":"")+(picked?.slot===slot?" chosen":"")+(picked?.card&&fits(picked.card,slot)?" can":"");
+   el.innerHTML=`<span class="face">${p?`<img src="${p.art}" alt="${p.name}">`:"+"}</span><b>${slotLabel(slot)}</b>`;
+   el.setAttribute("aria-label",`${slotLabel(slot)}: ${p?p.name:"empty"}`);
+   el.addEventListener("click",()=>{
+    if(picked?.card){placePlayer(picked.card,slot);return}
+    picked=picked?.slot===slot?null:{slot};renderClub();
+    if(picked)document.getElementById("bench").scrollIntoView({behavior:"smooth",block:"nearest"});
+   });
+   if(p)makeDraggable(el,p.id);
+   acceptDrop(el,dropped=>placePlayer(dropped,slot));
+   row.appendChild(el);
+  });
+  pitch.appendChild(row);
+ });
+ const grid=document.getElementById("benchGrid");grid.innerHTML="";
+ const owned=PLAYERS.filter(p=>state.collection[p.id]).sort((a,b)=>b.ovr-a.ovr);
+ const shown=picked?.slot?owned.filter(p=>fits(p.id,picked.slot)):owned;
+ shown.forEach(p=>{
+  const el=document.createElement("button"),at=slotOf(p.id);
+  el.type="button";el.className=`bench-card rarity-${p.pool}${at?" used":""}${picked?.card===p.id?" chosen":""}`;
+  el.innerHTML=`<img src="${p.art}" alt="" loading="lazy"><span>${p.name}</span><span>${p.ovr} · ${p.pos}${at?" · IN TEAM":""}</span>`;
+  el.addEventListener("click",()=>{
+   if(picked?.slot){placePlayer(p.id,picked.slot);return}
+   if(!Object.keys(SLOTS).some(s=>fits(p.id,s))){toast(`There is no ${p.pos} slot in a 3-4-3`);return}
+   picked=picked?.card===p.id?null:{card:p.id};renderClub();
+   if(picked)document.getElementById("formation").scrollIntoView({behavior:"smooth",block:"nearest"});
+  });
+  makeDraggable(el,p.id);
+  grid.appendChild(el);
+ });
+ const hint=picked?.slot?(shown.length?`Choose a player for ${slotLabel(picked.slot)}.`:`You do not own a player for ${slotLabel(picked.slot)} yet. Try packs or the Market.`):picked?.card?"Now tap a highlighted slot.":owned.length?"Drag a player onto the pitch, or tap a slot to choose.":"Open some packs to get players.";
+ document.getElementById("benchHint").textContent=hint;
+ document.getElementById("removeBtn").hidden=!(picked?.slot&&squadId(picked.slot));
 }
 let activeFilter="all";
 let gridKey="";
@@ -786,6 +928,10 @@ function showReveal(p){
 }
 function closeReveal(){document.getElementById("reveal").classList.remove("show");document.getElementById("revealFx").innerHTML="";clearConfetti()}
 document.getElementById("openBtn").addEventListener("click",openPack);
+document.getElementById("clubName").addEventListener("input",e=>{state.clubName=e.target.value;save()});
+document.getElementById("removeBtn").addEventListener("click",()=>{if(picked?.slot)removeFromSlot(picked.slot)});
+// dragging a player off the pitch onto the list removes them
+acceptDrop(document.getElementById("bench"),id=>{const slot=slotOf(id);if(slot)removeFromSlot(slot)});
 document.getElementById("cardConfirm").addEventListener("click",confirmCard);
 document.getElementById("cardCancel").addEventListener("click",closeCard);
 document.addEventListener("keydown",e=>{if(e.key==="Escape")closeCard()});
@@ -823,7 +969,7 @@ function drawDevCodes(){
  const used=state.redeemed||[];
  devCodes.innerHTML=CODES.map((c,i)=>`<div class="dev-code${used.includes(c)?" used":""}" style="animation-delay:${i*.12}s">${c}<small>${used.includes(c)?"REDEEMED":"+10 DRAFTS"}</small></div>`).join("");
 }
-function hideDevCodes(){resetPenalty();devCodes.hidden=true;redeemMsg.textContent="";redeemInput.value=""}
+function hideDevCodes(){picked=null;clubKey="";resetPenalty();devCodes.hidden=true;redeemMsg.textContent="";redeemInput.value=""}
 function unlockCodes(){
  drawDevCodes();devCodes.hidden=false;
  const u=document.getElementById("unlock");u.classList.remove("show");void u.offsetWidth;u.classList.add("show");
