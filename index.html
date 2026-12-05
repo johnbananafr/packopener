@@ -150,7 +150,7 @@ h1,h2,h3{font-weight:400;font-family:var(--display)}
 .card-info{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:11px;padding:10px 11px 11px;margin-top:auto;border-top:1px solid color-mix(in srgb,var(--c) 55%,transparent);background:#0b0d14e6}
 .ovr{min-width:48px;text-align:center;font:400 28px/1.15 var(--display);color:var(--c2)}
 .ovr small{display:block;font:900 9px var(--body);letter-spacing:.16em;color:var(--muted)}
-.player-tile h3{font-size:18px;letter-spacing:.04em;margin:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.player-tile h3{font-size:18px;letter-spacing:.04em;margin:0;line-height:1.25}
 .player-tile p{font-size:10px;font-weight:800;letter-spacing:.08em;color:var(--muted);margin:2px 0 0}
 .locked-card{display:grid;place-items:center}
 .silhouette{position:absolute;top:2%;bottom:2%;left:15%;right:15%;background:#000;clip-path:polygon(12% 0,88% 0,100% 9%,100% 80%,50% 100%,0 80%,0 9%)}
@@ -328,18 +328,52 @@ footer{color:#5f687d;text-align:center;font-size:10px;letter-spacing:.12em;margi
 .keeper:after{content:"";position:absolute;inset:16% 0 0;background:var(--gold);clip-path:polygon(0 0,18% 0,30% 16%,70% 16%,82% 0,100% 0,78% 42%,74% 100%,56% 100%,50% 70%,44% 100%,26% 100%,22% 42%)}
 .keeper.left{transform:translateX(-250%) rotate(-52deg)}.keeper.right{transform:translateX(250%) rotate(52deg)}
 .penalty .game-action:disabled{box-shadow:none}
+/* ---------- confetti + Pool B ---------- */
+.confetti{position:fixed;inset:0;z-index:35;overflow:hidden;pointer-events:none}
+.confetti i{position:absolute;width:9px;height:14px;opacity:0;animation:confettiFall cubic-bezier(.25,.5,.6,1) both}
+.confetti i.pop{left:50%;top:45%;animation-name:confettiPop;animation-timing-function:cubic-bezier(.15,.7,.5,1)}
+@keyframes confettiFall{0%{opacity:1;transform:translate3d(0,-6vh,0) rotate(0)}85%{opacity:1}100%{opacity:0;transform:translate3d(var(--x),106vh,0) rotate(var(--r)) rotateX(var(--r))}}
+@keyframes confettiPop{0%{opacity:1;transform:translate3d(0,0,0) scale(.4)}55%{opacity:1;transform:translate3d(var(--x),var(--y),0) rotate(var(--r))}100%{opacity:0;transform:translate3d(var(--x),calc(var(--y) + 35vh),0) rotate(var(--r)) rotateX(var(--r))}}
+.ring{position:absolute;left:50%;top:45%;width:220px;height:220px;margin:-110px;border-radius:50%;border:5px solid var(--c2);opacity:0;animation:ring 1.1s ease-out 2}
+.ring+.ring{animation-delay:.28s;border-color:var(--c)}
+@keyframes ring{0%{opacity:.9;transform:scale(.3)}100%{opacity:0;transform:scale(3.6)}}
+.poolB .reveal-card{animation:cardInB 1s cubic-bezier(.2,.85,.25,1) both}
+@keyframes cardInB{0%{opacity:0;transform:scale(.3) rotate(-200deg)}60%{opacity:1;transform:scale(1.12) rotate(7deg)}78%{transform:scale(.97) rotate(-4deg)}100%{transform:none}}
+.pull.rarity-B{box-shadow:0 0 18px #a845ff99}
+@media(prefers-reduced-motion:reduce){.confetti,.ring{display:none}}
+/* ---------- coins + market ---------- */
+.tabs{grid-template-columns:repeat(4,1fr)}
+.pill.coins{padding-right:12px}.pill.coins b{background:none;color:var(--gold);min-width:0;padding:0}
+.coin{display:inline-block;width:14px;height:14px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff6cf,var(--gold) 55%,#a87420);box-shadow:0 0 8px #f4c65d99;vertical-align:-1px;flex:none}
+.player-tile.owned,.player-tile.shop{cursor:pointer}
+.player-tile.owned:focus-visible,.player-tile.shop:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.price{display:flex;align-items:center;justify-content:center;gap:7px;padding:9px;font:400 19px var(--display);letter-spacing:.05em;color:#1b1303;background:linear-gradient(180deg,var(--gold2),var(--gold))}
+.shop.poor .price{background:#1b202d;color:#8f9ab1}
+.card-modal{width:min(380px,100%);margin:auto;padding:22px;text-align:center}
+.card-modal img{width:min(230px,62vw,36vh);height:auto;display:block;margin:0 auto 6px}
+.card-modal h2{margin:0;font-size:30px;letter-spacing:.05em}
+.card-modal .value{display:flex;align-items:center;justify-content:center;gap:8px;font:400 30px var(--display);color:var(--gold);margin:10px 0 2px}
+.card-modal .reveal-actions{animation:none;margin-top:14px}
+.card-modal .open-btn{font-size:20px;padding:11px 30px}
+@media(max-width:760px){
+ .topbar{height:auto;flex-wrap:wrap;padding-top:8px;padding-bottom:8px;row-gap:7px}
+ .balances{width:100%;justify-content:flex-end;flex-wrap:wrap}.pill.coins{margin-right:auto;order:-1;padding:6px 10px}
+ .tabs{grid-template-columns:repeat(4,1fr)}.tab{font-size:11px;letter-spacing:.02em}
+ .price{font-size:16px}
+}
 </style>
 </head>
 <body>
 <header class="topbar">
   <div class="brand"><div class="crest" aria-hidden="true">JB</div><div>JOHN <span>BANANA</span><small>ULTIMATE DRAFT</small></div></div>
-  <div class="balances"><div class="pill"><em style="font-style:normal">DRAFTS</em> <b id="balance" aria-label="Drafts available">20</b></div><button class="signin-btn" id="signInBtn" type="button">SIGN IN</button><button class="reset-btn" id="resetProgressBtn" type="button" title="Delete all saved game progress">RESET<span class="long"> PROGRESS</span></button></div>
+  <div class="balances"><div class="pill coins"><i class="coin" role="img" aria-label="Coins"></i><b id="coinBalance">0</b></div><div class="pill"><em style="font-style:normal">DRAFTS</em> <b id="balance" aria-label="Drafts available">20</b></div><button class="signin-btn" id="signInBtn" type="button">SIGN IN</button><button class="reset-btn" id="resetProgressBtn" type="button" title="Delete all saved game progress">RESET<span class="long"> PROGRESS</span></button></div>
 </header>
 <main class="shell">
   <div class="hero"><div><div class="eyebrow">The world's least serious football game</div><h1>ULTIMATE DRAFT</h1><p>Pack players. Chase the walkout. Build your collection.</p></div><div class="reset" id="resetText">Daily drafts reset in 24:00:00</div></div>
   <nav class="tabs">
     <button class="tab active" data-view="draft"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2h12l-1 2 1 2v12l-1 2 1 2H6l1-2-1-2V6l1-2zm6 6-1.2 2.6-2.8.4 2 2-.5 2.9 2.5-1.4 2.5 1.4-.5-2.9 2-2-2.800-.4z"/></svg>DRAFT</button>
     <button class="tab" data-view="collection"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h8v8H3zm10 0h8v8h-8zM3 13h8v8H3zm10 0h8v8h-8z"/></svg>COLLECTION</button>
+    <button class="tab" data-view="market"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm0 4 1.8 3.8 4.2.5-3.1 2.9.8 4.1-3.7-2.1-3.7 2.1.8-4.1L6 10.3l4.2-.5z"/></svg>MARKET</button>
     <button class="tab" data-view="minigame"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 4 14h6l-1 8 9-12h-6z"/></svg>MINI-GAMES</button>
   </nav>
 
@@ -371,9 +405,9 @@ footer{color:#5f687d;text-align:center;font-size:10px;letter-spacing:.12em;margi
           <div class="pity-left" id="aPityLeft"></div>
         </div>
         <div class="pool-legend">
-          <div class="legend-row"><span><i class="dot pool-c"></i>Pool C · Standard</span><b>85%</b></div>
+          <div class="legend-row"><span><i class="dot pool-c"></i>Pool C · Standard</span><b>86%</b></div>
           <div class="legend-row"><span><i class="dot pool-b"></i>Pool B · Special</span><b>13%</b></div>
-          <div class="legend-row"><span><i class="dot pool-a"></i>Pool A · Elite</span><b>2%</b></div>
+          <div class="legend-row"><span><i class="dot pool-a"></i>Pool A · Elite</span><b>1%</b></div>
         </div>
         <div class="mini-stats">
           <div class="statbox"><b id="packedCount">0</b><span>Players packed</span></div>
@@ -393,8 +427,13 @@ footer{color:#5f687d;text-align:center;font-size:10px;letter-spacing:.12em;margi
 
   <section class="view" id="collection">
     <div class="section-head"><div><h2>YOUR COLLECTION</h2><div class="sub" id="collectionSummary">0 players collected</div></div><div class="filters"><button class="filter active" data-filter="all">ALL</button><button class="filter" data-filter="C">POOL C</button><button class="filter" data-filter="B">POOL B</button><button class="filter" data-filter="A">POOL A</button></div></div>
-    <div class="meter"><span>DISCOVERED</span><div class="bar"><i id="collectionMeter" style="width:0%"></i></div><b id="collectionCount">0 / 12</b></div>
+    <div class="meter"><span>DISCOVERED</span><div class="bar"><i id="collectionMeter" style="width:0%"></i></div><b id="collectionCount">0 / 23</b></div>
     <div class="collection-grid" id="collectionGrid"></div>
+  </section>
+
+  <section class="view" id="market">
+    <div class="section-head"><div><h2>TRANSFER MARKET</h2><div class="sub">Buy any player with coins. To earn coins, tap a card you own in your Collection and sell it.</div></div></div>
+    <div class="collection-grid" id="marketGrid"></div>
   </section>
 
   <section class="view" id="minigame">
@@ -437,6 +476,16 @@ footer{color:#5f687d;text-align:center;font-size:10px;letter-spacing:.12em;margi
     <div class="reveal-actions"><button class="open-btn" id="tenAgainBtn">OPEN 10 MORE</button><button class="secondary" id="closeMulti">CONTINUE</button></div>
   </div>
 </div>
+<div class="overlay" id="cardOverlay">
+  <div class="panel card-modal" role="dialog" aria-modal="true" aria-labelledby="cardName">
+    <img id="cardImg" alt="">
+    <h2 id="cardName"></h2>
+    <div class="sub" id="cardInfo"></div>
+    <div class="value"><i class="coin"></i><span id="cardValue"></span></div>
+    <div class="sub" id="cardNote"></div>
+    <div class="reveal-actions"><button class="open-btn" type="button" id="cardConfirm"></button><button class="secondary" type="button" id="cardCancel"></button></div>
+  </div>
+</div>
 <div class="overlay" id="signInOverlay">
   <div class="panel signin-box" role="dialog" aria-modal="true" aria-labelledby="signInTitle">
     <h2 id="signInTitle">SIGN IN</h2>
@@ -447,6 +496,7 @@ footer{color:#5f687d;text-align:center;font-size:10px;letter-spacing:.12em;margi
   </div>
 </div>
 <div class="unlock" id="unlock" role="status"><strong>REDEEM CODES UNLOCKED!</strong></div>
+<div class="confetti" id="confetti" aria-hidden="true"></div>
 <div class="toast" id="toast"></div>
 <script>
 const PLAYERS = [
@@ -455,17 +505,28 @@ const PLAYERS = [
  {id:"lebron",name:"LEBRON",ovr:118,pos:"CM",pool:"C",art:"lebron.png"},
  {id:"super_idol",name:"SUPER IDOL",ovr:119,pos:"GK",pool:"B",art:"idol.png"},
  {id:"blue_emoji",name:"BLUE EMOJI",ovr:121,pos:"CDM",pool:"B",art:"blue.png"},
- {id:"carter",name:"CARTER",ovr:122,pos:"ST",pool:"A",art:"carter.png"},
- {id:"monkey",name:"MONKEY",ovr:122,pos:"?",pool:"A",art:"monkey.png"},
+ {id:"carter",name:"CARTER",ovr:122,pos:"ST",pool:"B",art:"carter.png"},
+ {id:"monkey",name:"MONKEY",ovr:122,pos:"RW",pool:"B",art:"monkey.png"},
  {id:"speed",name:"SPEED",ovr:121,pos:"CAM",pool:"B",art:"speed.png"},
- {id:"john_banana",name:"JOHN BANANA",ovr:124,pos:"ST",pool:"A",art:"johnbanana.png",legendary:true},
+ {id:"john_banana",name:"JOHN BANANA",ovr:124,pos:"ST",pool:"A",art:"john banana.png",legendary:true},
  {id:"minifig",name:"MINIFIG",ovr:116,pos:"LM",pool:"C",art:"minifig.png"},
  {id:"caseoh",name:"CASEOH",ovr:118,pos:"CB",pool:"C",art:"caseoh.png"},
- {id:"kies",name:"KIES",ovr:117,pos:"LB",pool:"C",art:"kies.png"}
+ {id:"kies",name:"KIES",ovr:117,pos:"LB",pool:"C",art:"kies.png"},
+ {id:"patrick",name:"PATRICK",ovr:122,pos:"CB",pool:"B",art:"patrick.png"},
+ {id:"chungus",name:"CHUNGUS",ovr:122,pos:"CDM",pool:"B",art:"chungus.png"},
+ {id:"gato",name:"GATO",ovr:115,pos:"CM",pool:"C",art:"gato.png"},
+ {id:"nugget",name:"NUGGET",ovr:115,pos:"RB",pool:"C",art:"nugget.png"},
+ {id:"awkward_monkey",name:"AWKWARD MONKEY",ovr:116,pos:"CB",pool:"C",art:"awkward.png"},
+ {id:"big_dawg",name:"BIG DAWG",ovr:117,pos:"LW",pool:"C",art:"bigdawg.png"},
+ {id:"chudland",name:"CHUDLAND",ovr:116,pos:"RB",pool:"C",art:"chudland.png"},
+ {id:"phonk_cat",name:"PHONK CAT",ovr:115,pos:"LB",pool:"C",art:"phonkcat.png"},
+ {id:"pig",name:"PIG",ovr:123,pos:"CM",pool:"A",art:"pig.png"},
+ {id:"prime_dog",name:"PRIME DOG",ovr:123,pos:"RW",pool:"A",art:"primedog.png"},
+ {id:"elite_john_banana",name:"ELITE JOHN BANANA",ovr:127,pos:"ST",pool:"A",art:"elitejohnbanana.png",legendary:true,weight:0.1}
 ];
 const KEY="jb_ultimate_draft_v1";
 const DAILY=20;
-const fresh=()=>({free:DAILY,bonus:0,resetAt:Date.now()+86400000,bPity:0,aPity:0,collection:{},total:0,minigameWins:0});
+const fresh=()=>({free:DAILY,bonus:0,resetAt:Date.now()+86400000,bPity:0,aPity:0,collection:{},total:0,minigameWins:0,coins:0});
 const PROFILE_KEY="jb_ultimate_draft_profile";
 let profile=localStorage.getItem(PROFILE_KEY)||"";
 const saveKey=()=>profile?`${KEY}::${profile}`:KEY;
@@ -504,7 +565,85 @@ function render(){
  const left=Math.max(0,state.resetAt-Date.now()),h=Math.floor(left/3600000),m=Math.floor(left%3600000/60000),s=Math.floor(left%60000/1000);
  document.getElementById("resetText").textContent=`Daily reset in ${String(h).padStart(2,"0")}:${String(m).padStart(2,"0")}:${String(s).padStart(2,"0")}`;
  document.getElementById("collectionSummary").textContent=`${state.total} cards packed · ${Object.keys(state.collection).length} unique players`;
+ document.getElementById("coinBalance").textContent=formatCoins(state.coins||0);
  renderCollection();
+ renderMarket();
+}
+// ---------- coins ----------
+const M=1000000,B=1000*M;
+function sellValue(p){
+ if(p.ovr<=116)return 15*M;
+ if(p.ovr<=118)return 20*M;
+ return {119:25*M,120:130*M,121:170*M,122:200*M,123:250*M}[p.ovr]||300*M;
+}
+function buyPrice(p){
+ if(p.id==="elite_john_banana")return 5*B;
+ if(p.id==="john_banana")return 3.5*B;
+ if(p.pool==="A")return 3*B;
+ if(p.pool==="B")return p.ovr<=119?1*B:p.ovr===120?1.7*B:p.ovr===121?2.3*B:3*B;
+ return p.ovr<=115?200*M:p.ovr===116?300*M:p.ovr===117?400*M:500*M;
+}
+function formatCoins(n){return n>=B?+(n/B).toFixed(3)+"B":n>=M?+(n/M).toFixed(1)+"M":String(n)}
+function makeClickable(el,label,action){
+ el.tabIndex=0;el.setAttribute("role","button");el.setAttribute("aria-label",label);
+ el.addEventListener("click",action);
+ el.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();action()}});
+}
+let marketKey="";
+function renderMarket(){
+ const coins=state.coins||0,key=coins+JSON.stringify(state.collection);
+ if(key===marketKey)return;
+ marketKey=key;
+ const grid=document.getElementById("marketGrid");grid.innerHTML="";
+ [...PLAYERS].sort((a,b)=>b.ovr-a.ovr).forEach(p=>{
+  const price=buyPrice(p),tile=document.createElement("div");
+  tile.className=`player-tile shop rarity-${p.pool}${p.legendary?" legendary":""}${coins<price?" poor":""}`;
+  tile.style.animation="none";
+  const tag=p.legendary?"★ LEGENDARY":`POOL ${p.pool}`;
+  tile.innerHTML=`<div class="card-face"><div class="rarity-tag"><span>${tag}</span><span class="qty">×${state.collection[p.id]||0}</span></div><div class="art-box"><img src="${p.art}" alt="${p.name}" loading="lazy" decoding="async"></div><div class="card-info"><div class="ovr">${p.ovr}<small>OVR</small></div><div><h3>${p.name}</h3><p>${p.pos} · POOL ${p.pool}</p></div></div><div class="price"><i class="coin"></i>${formatCoins(price)}</div></div>`;
+  const img=tile.querySelector("img");img.onerror=()=>{img.outerHTML='<div class="missing-art">ARTWORK NOT FOUND</div>'};
+  makeClickable(tile,`Buy ${p.name} for ${formatCoins(price)} coins`,()=>openCard(p.id,"buy"));
+  grid.appendChild(tile);
+ });
+}
+let cardAction=null;
+function openCard(id,mode){
+ cardAction={id,mode};drawCard();
+ document.getElementById("cardOverlay").classList.add("show");
+ document.getElementById("cardCancel").focus();
+}
+function drawCard(){
+ const {id,mode}=cardAction,p=PLAYERS.find(x=>x.id===id),qty=state.collection[id]||0,coins=state.coins||0;
+ const el=x=>document.getElementById(x),selling=mode==="sell",amount=selling?sellValue(p):buyPrice(p);
+ el("cardImg").src=p.art;el("cardImg").alt=p.name;
+ el("cardName").textContent=p.name;
+ el("cardInfo").textContent=`${p.ovr} OVR · ${p.pos} · POOL ${p.pool} · YOU OWN ${qty}`;
+ el("cardValue").textContent=formatCoins(amount);
+ el("cardNote").textContent=selling?(qty===1?"This is your only copy. Selling it locks this card again.":"Sells one copy."):coins<amount?`You need ${formatCoins(amount-coins)} more coins.`:`You will have ${formatCoins(coins-amount)} coins left.`;
+ el("cardConfirm").textContent=selling?"SELL":"BUY";
+ el("cardConfirm").disabled=selling?qty<1:coins<amount;
+ el("cardCancel").textContent=selling?"KEEP":"CANCEL";
+}
+function closeCard(){document.getElementById("cardOverlay").classList.remove("show");cardAction=null}
+function confirmCard(e){
+ if(!cardAction||e.detail>1)return; // ignore the second click of a double-click
+ const {id,mode}=cardAction,p=PLAYERS.find(x=>x.id===id),qty=state.collection[id]||0,coins=state.coins||0;
+ if(mode==="sell"){
+  if(qty<1)return;
+  if(qty===1)delete state.collection[id];else state.collection[id]=qty-1;
+  state.coins=coins+sellValue(p);save();
+  toast(`Sold ${p.name} for ${formatCoins(sellValue(p))}`);tone(760,.2,"triangle",.06);
+  if(qty===1)closeCard();else drawCard();
+ }else{
+  if(coins<buyPrice(p))return;
+  state.coins=coins-buyPrice(p);state.collection[id]=qty+1;save();
+  closeCard();toast(`${p.name} joined your collection`);showBought(p);
+ }
+}
+// a purchase gets the same reveal as a pack, without using a draft
+function showBought(p){
+ showReveal(p);
+ document.getElementById("anotherBtn").hidden=true;
 }
 let activeFilter="all";
 let gridKey="";
@@ -534,6 +673,8 @@ function renderCollection(){
   tile.innerHTML=`<div class="card-face"><div class="rarity-tag"><span>${tag}</span><span class="qty">×${qty}</span></div><div class="art-box">${art}</div><div class="card-info"><div class="ovr">${rating}<small>OVR</small></div><div><h3>${title}</h3><p>${details}</p></div></div></div>`;
   const img=tile.querySelector("img");
   if(img)img.onerror=()=>{img.outerHTML='<div class="missing-art">ARTWORK NOT FOUND</div>'};
+  if(qty)makeClickable(tile,`${p.name}: sell options`,()=>openCard(p.id,"sell"));
+  if(qty)tile.classList.add("owned");
   grid.appendChild(tile);
  });
 }
@@ -542,9 +683,17 @@ document.querySelectorAll(".filter").forEach(b=>b.addEventListener("click",()=>{
 function weightedPool(){
  if(state.aPity>=69)return "A";
  if(state.bPity>=9)return "B";
- const n=Math.random()*100;return n<85?"C":n<98?"B":"A";
+ const n=Math.random()*100;return n<86?"C":n<99?"B":"A";
 }
-function pickPlayer(pool){const list=PLAYERS.filter(p=>p.pool===pool);return list[Math.floor(Math.random()*list.length)]}
+// In Pools A and B each extra OVR point makes a card 30% less likely than one rated a point lower.
+const OVR_FALLOFF=0.7;
+function pickPlayer(pool){
+ const list=PLAYERS.filter(p=>p.pool===pool);
+ if(pool==="C")return list[Math.floor(Math.random()*list.length)];
+ const low=Math.min(...list.map(p=>p.ovr)),weights=list.map(p=>p.weight??Math.pow(OVR_FALLOFF,p.ovr-low));
+ let roll=Math.random()*weights.reduce((a,b)=>a+b,0);
+ return list.find((p,i)=>(roll-=weights[i])<0)||list[list.length-1];
+}
 function spend(){if(state.free>0)state.free--;else if(state.bonus>0)state.bonus--;else return false;return true}
 function tone(freq,duration,type="sine",volume=.045){try{const ctx=new(window.AudioContext||window.webkitAudioContext)();const osc=ctx.createOscillator(),gain=ctx.createGain();osc.type=type;osc.frequency.value=freq;gain.gain.value=volume;osc.connect(gain);gain.connect(ctx.destination);osc.start();gain.gain.exponentialRampToValueAtTime(.001,ctx.currentTime+duration);osc.stop(ctx.currentTime+duration);setTimeout(()=>ctx.close(),duration*1000+100)}catch(e){}}
 function toast(msg){const t=document.getElementById("toast");t.textContent=msg;t.classList.add("show");setTimeout(()=>t.classList.remove("show"),2400)}
@@ -578,9 +727,10 @@ function showTen(pulls){
  grid.querySelectorAll("img").forEach(img=>img.onerror=()=>{img.outerHTML='<div class="missing-art">ARTWORK NOT FOUND</div>'});
  document.getElementById("tenAgainBtn").disabled=totalBalance()<10;
  document.getElementById("multi").classList.add("show");
+ confetti(pulls[0].p.pool,pulls[0].p.legendary);
  tone(pulls[0].p.pool==="A"?880:620,.45,"triangle",.06);opening=false;
 }
-function closeTen(){document.getElementById("multi").classList.remove("show")}
+function closeTen(){document.getElementById("multi").classList.remove("show");clearConfetti()}
 function openPack(){
  if(opening||!spend())return;opening=true;
  const p=drawPlayer();const pool=p.pool;
@@ -598,14 +748,32 @@ function decorateWalkout(p){
  document.getElementById("walkoutPos").textContent=p.pos;
  document.getElementById("walkoutOvr").textContent=p.ovr;
 }
+let confettiTimer;
+function clearConfetti(){clearTimeout(confettiTimer);document.getElementById("confetti").innerHTML=""}
+function confetti(pool,legendary){
+ clearConfetti();
+ if(pool==="C")return;
+ const colours=legendary?["#f4c65d","#fff0b8","#a845ff","#2fa8ff"]:pool==="A"?["#f4c65d","#fff0b8","#d99a2b","#ffffff"]:["#a845ff","#e6c4ff","#2fa8ff","#ff5fd2","#34e08c"];
+ const count=legendary?170:pool==="A"?130:110,rand=(a,b)=>a+Math.random()*(b-a);
+ let html="";
+ for(let i=0;i<count;i++){
+  const pop=i<count*.4;
+  const place=pop?`--y:${rand(-42,18)}vh;--x:${rand(-48,48)}vw;animation-duration:${rand(1.4,2.2)}s;animation-delay:${rand(0,.15)}s`:`left:${rand(0,100)}%;top:0;--x:${rand(-12,12)}vw;animation-duration:${rand(2.2,3.8)}s;animation-delay:${rand(.1,1.4)}s`;
+  html+=`<i class="${pop?"pop":""}" style="background:${colours[i%colours.length]};--r:${rand(-900,900)}deg;${place}"></i>`;
+ }
+ document.getElementById("confetti").innerHTML=html;
+ confettiTimer=setTimeout(clearConfetti,5600);
+}
 function revealEffects(p){
  const fx=document.getElementById("revealFx");
- const bits=p.legendary?44:p.pool==="A"?30:p.pool==="B"?14:0;
- let html='<div class="rays"></div><div class="flash"></div>';
+ const bits=p.legendary?44:p.pool==="A"?30:p.pool==="B"?20:0;
+ let html='<div class="rays"></div><div class="flash"></div>'+(p.pool==="C"?"":'<div class="ring"></div><div class="ring"></div>');
+ confetti(p.pool,p.legendary);
  for(let i=0;i<bits;i++)html+=`<i style="left:${Math.random()*100}%;animation-duration:${2.2+Math.random()*2.5}s;animation-delay:${Math.random()*2}s"></i>`;
  fx.innerHTML=html;
 }
 function showReveal(p){
+ document.getElementById("anotherBtn").hidden=false;
  document.getElementById("packPanel").classList.remove("opening");
  const overlay=document.getElementById("reveal"),wrap=document.getElementById("revealWrap"),card=document.getElementById("revealCard");
  wrap.className="reveal-wrap "+(p.pool==="A"?"poolA":p.pool==="B"?"poolB":"")+(p.legendary?" legend":"");
@@ -616,8 +784,11 @@ function showReveal(p){
  document.getElementById("revealMeta").textContent=`${p.ovr||"OVR TBD"} · ${p.pos} · POOL ${p.pool}`;
  overlay.classList.add("show");tone(p.pool==="A"?880:p.pool==="B"?620:420,.45,"triangle",.06);opening=false;
 }
-function closeReveal(){document.getElementById("reveal").classList.remove("show");document.getElementById("revealFx").innerHTML=""}
+function closeReveal(){document.getElementById("reveal").classList.remove("show");document.getElementById("revealFx").innerHTML="";clearConfetti()}
 document.getElementById("openBtn").addEventListener("click",openPack);
+document.getElementById("cardConfirm").addEventListener("click",confirmCard);
+document.getElementById("cardCancel").addEventListener("click",closeCard);
+document.addEventListener("keydown",e=>{if(e.key==="Escape")closeCard()});
 document.getElementById("openTenBtn").addEventListener("click",openTen);
 document.getElementById("closeMulti").addEventListener("click",closeTen);
 document.getElementById("tenAgainBtn").addEventListener("click",()=>{closeTen();openTen()});
