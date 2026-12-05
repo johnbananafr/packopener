@@ -395,11 +395,23 @@ footer{color:#5f687d;text-align:center;font-size:10px;letter-spacing:.12em;margi
 .remove-btn{margin-top:10px;width:100%}.remove-btn[hidden]{display:none}
 @media(max-width:860px){.club-layout{grid-template-columns:1fr}}
 @media(max-width:760px){.tabs{grid-template-columns:repeat(5,1fr)}.tab{font-size:10px;letter-spacing:0}.formation{min-height:500px;padding:10px 3px}.slot b{font-size:12px}.rating{flex:1;min-width:0}.rating.main{min-width:100px}}
+/* ---------- draft shop, streak, video ---------- */
+.draft-shop{padding:16px;margin-bottom:16px;text-align:center}
+.draft-shop h3{margin:0;font-size:19px;letter-spacing:.08em}
+.draft-buys{display:flex;gap:9px;justify-content:center;flex-wrap:wrap;margin-top:12px}
+.draft-buy{min-width:140px;padding:10px 18px;border-radius:9px;border:1px solid var(--gold);background:#f4c65d14;font:400 21px var(--display);letter-spacing:.07em}
+.draft-buy small{display:flex;align-items:center;justify-content:center;gap:6px;font:900 11px var(--body);color:var(--gold);margin-top:3px}
+.video-panel{margin-top:16px}
+.video-modal{width:min(900px,100%);margin:auto;text-align:center}
+.video-stage{display:flex;justify-content:center;align-items:center;min-height:200px;background:#000;border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.video-stage video{display:block;width:100%;height:min(70vh,620px);object-fit:contain;cursor:pointer}
+.video-modal .bar{margin:14px 3px 8px;--c:var(--blue);--c2:var(--gold)}.video-modal .bar i{transition:width .25s linear}.video-modal .bar:after{display:none}
+.reward-pop strong small{display:block;font:900 14px var(--body);letter-spacing:.3em;color:#fff;text-shadow:none}
 </style>
 </head>
 <body>
 <header class="topbar">
-  <div class="brand"><div class="crest" aria-hidden="true">JB</div><div> <span>BANANA</span><small>ULTIMATE DRAFT</small></div></div>
+  <div class="brand"><div class="crest" aria-hidden="true">JB</div><div>JOHN <span>BANANA</span><small>ULTIMATE DRAFT</small></div></div>
   <div class="balances"><div class="pill coins"><i class="coin" role="img" aria-label="Coins"></i><b id="coinBalance">0</b></div><div class="pill"><em style="font-style:normal">DRAFTS</em> <b id="balance" aria-label="Drafts available">20</b></div><button class="signin-btn" id="signInBtn" type="button">SIGN IN</button><button class="reset-btn" id="resetProgressBtn" type="button" title="Delete all saved game progress">RESET<span class="long"> PROGRESS</span></button></div>
 </header>
 <main class="shell">
@@ -415,7 +427,7 @@ footer{color:#5f687d;text-align:center;font-size:10px;letter-spacing:.12em;margi
   <section class="view active" id="draft">
     <div class="draft-layout">
       <div class="panel pack-panel" id="packPanel">
-        <div class="pack-label"> BANANA PLAYER PACK</div>
+        <div class="pack-label">JOHN BANANA PLAYER PACK</div>
         <div class="pack-sub">1 PLAYER PER PACK · 1 DRAFT EACH</div>
         <div class="stage">
           <div class="pack-glow"></div>
@@ -487,6 +499,10 @@ footer{color:#5f687d;text-align:center;font-size:10px;letter-spacing:.12em;margi
 
   <section class="view" id="market">
     <div class="section-head"><div><h2>TRANSFER MARKET</h2><div class="sub">Buy any player with coins. To earn coins, tap a card you own in your Collection and sell it.</div></div></div>
+    <div class="panel draft-shop">
+      <h3>BUY DRAFTS</h3>
+      <div class="draft-buys"><button type="button" class="draft-buy" data-drafts="1">1 DRAFT<small><i class="coin"></i>40M</small></button><button type="button" class="draft-buy" data-drafts="5">5 DRAFTS<small><i class="coin"></i>190M</small></button><button type="button" class="draft-buy" data-drafts="10">10 DRAFTS<small><i class="coin"></i>360M</small></button></div>
+    </div>
     <div class="collection-grid" id="marketGrid"></div>
   </section>
 
@@ -497,19 +513,28 @@ footer{color:#5f687d;text-align:center;font-size:10px;letter-spacing:.12em;margi
       <div class="rewards"><div class="reward">REWARD<b>+2, +3 OR +4 DRAFTS</b></div><div class="reward">TARGET<b>UNDER 500 MS × 3</b></div></div>
       <div class="attempts"><div class="attempt" id="attempt0"><span>1</span></div><div class="attempt" id="attempt1"><span>2</span></div><div class="attempt" id="attempt2"><span>3</span></div></div>
       <div class="game-light" id="gameLight"><div class="lamps" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div><p id="gameMessage">READY WHEN YOU ARE</p></div>
+      <div class="sub" id="reactLeft"></div>
       <button class="game-action" id="gameStart">START CHALLENGE</button>
       <div class="result" id="gameResult"></div>
       <p class="sub">Complete all three successful reactions to earn 2, 3 or 4 bonus drafts. False starts and slow reactions must be retried.</p>
     </div>
     <div class="panel game-wrap penalty">
       <div class="eyebrow">Earn extra drafts</div><h2>PENALTY SHOOTOUT</h2>
-      <p class="sub">Pick where to shoot, then press READY. Red is where the keeper got to. Land in green to win 2 or 3 drafts.</p>
+      <p class="sub">Pick where to shoot, then press READY. Red is where the keeper got to. Score 3 in a row to win 2 or 3 drafts. A save restarts your streak.</p>
+      <div class="attempts"><div class="attempt goal-pip"><span>1</span></div><div class="attempt goal-pip"><span>2</span></div><div class="attempt goal-pip"><span>3</span></div></div>
       <div class="pitch"><div class="goal" id="goal"><button type="button" class="zone" data-col="0" aria-label="Top left"></button><button type="button" class="zone" data-col="1" aria-label="Top centre"></button><button type="button" class="zone" data-col="2" aria-label="Top right"></button><button type="button" class="zone" data-col="0" aria-label="Bottom left"></button><button type="button" class="zone" data-col="1" aria-label="Bottom centre"></button><button type="button" class="zone" data-col="2" aria-label="Bottom right"></button><div class="keeper" id="keeper"></div></div></div>
+      <div class="sub" id="penLeft"></div>
       <button class="game-action" id="penaltyBtn" type="button" disabled>READY</button>
       <div class="result" id="penaltyResult" role="status">Choose a spot in the goal.</div>
     </div>
+    <div class="panel game-wrap video-panel">
+      <div class="eyebrow">Earn extra drafts</div><h2>WATCH VIDEO</h2>
+      <p class="sub">Watch a video to the end to get 5 drafts.</p>
+      <div class="sub" id="videoLeft" style="margin-bottom:10px"></div>
+      <button class="game-action" id="watchBtn" type="button">&#9654; WATCH VIDEO</button>
+    </div>
   </section>
-  <footer> BANANA • ULTIMATE DRAFT V1 • Progress saves automatically in this browser.</footer>
+  <footer>JOHN BANANA • ULTIMATE DRAFT V1 • Progress saves automatically in this browser.</footer>
 </main>
 
 <div class="walkout" id="walkout"><strong>WALKOUT!</strong><span id="walkoutSub">POOL A • ELITE PLAYER</span><div class="teaser"><b id="walkoutPos"></b><b id="walkoutOvr"></b></div></div>
@@ -530,6 +555,15 @@ footer{color:#5f687d;text-align:center;font-size:10px;letter-spacing:.12em;margi
     <div class="reveal-actions"><button class="open-btn" id="tenAgainBtn">OPEN 10 MORE</button><button class="secondary" id="closeMulti">CONTINUE</button></div>
   </div>
 </div>
+<div class="overlay" id="videoOverlay">
+  <div class="video-modal" role="dialog" aria-modal="true" aria-label="Reward video">
+    <div class="video-stage"><video id="video" playsinline preload="none" disablepictureinpicture></video></div>
+    <div class="bar"><i id="videoBar" style="width:0%"></i></div>
+    <div class="sub" id="videoStatus" role="status"></div>
+    <div class="reveal-actions"><button class="open-btn" id="videoPlay" type="button">PAUSE</button><button class="secondary" id="videoClose" type="button">CLOSE (NO REWARD)</button></div>
+  </div>
+</div>
+<div class="unlock reward-pop" id="videoReward" role="status"><strong>+5 DRAFTS!<small>VIDEO COMPLETE</small></strong></div>
 <div class="overlay" id="cardOverlay">
   <div class="panel card-modal" role="dialog" aria-modal="true" aria-labelledby="cardName">
     <img id="cardImg" alt="">
@@ -537,7 +571,7 @@ footer{color:#5f687d;text-align:center;font-size:10px;letter-spacing:.12em;margi
     <div class="sub" id="cardInfo"></div>
     <div class="value"><i class="coin"></i><span id="cardValue"></span></div>
     <div class="sub" id="cardNote"></div>
-    <div class="reveal-actions"><button class="open-btn" type="button" id="cardConfirm"></button><button class="secondary" type="button" id="cardCancel"></button></div>
+    <div class="reveal-actions"><button class="open-btn" type="button" id="cardConfirm"></button><button class="secondary" type="button" id="cardOneLeft" hidden>ONE LEFT</button><button class="secondary" type="button" id="cardCancel"></button></div>
   </div>
 </div>
 <div class="overlay" id="signInOverlay">
@@ -562,7 +596,7 @@ const PLAYERS = [
  {id:"carter",name:"CARTER",ovr:122,pos:"ST",pool:"B",art:"carter.png"},
  {id:"monkey",name:"MONKEY",ovr:122,pos:"RW",pool:"B",art:"monkey.png"},
  {id:"speed",name:"SPEED",ovr:121,pos:"CAM",pool:"B",art:"speed.png"},
- {id:"john_banana",name:"JOHN BANANA",ovr:124,pos:"ST",pool:"A",art:"johnbanana.png",legendary:true},
+ {id:"john_banana",name:"JOHN BANANA",ovr:124,pos:"ST",pool:"A",art:"john banana.png",legendary:true},
  {id:"minifig",name:"MINIFIG",ovr:116,pos:"LM",pool:"C",art:"minifig.png"},
  {id:"caseoh",name:"CASEOH",ovr:118,pos:"CB",pool:"C",art:"caseoh.png"},
  {id:"kies",name:"KIES",ovr:117,pos:"LB",pool:"C",art:"kies.png"},
@@ -596,7 +630,7 @@ function resetAllProgress(){
  light.className="game-light";message.textContent="READY WHEN YOU ARE";result.textContent="";startBtn.disabled=false;startBtn.textContent="START CHALLENGE";
  toast("All progress has been reset");
 }
-function resetDaily(){if(!state.resetAt||Date.now()>=state.resetAt){state.free=DAILY;state.resetAt=Date.now()+86400000;save()}}
+function resetDaily(){if(!state.resetAt||Date.now()>=state.resetAt){state.free=DAILY;state.used={};state.resetAt=Date.now()+86400000;save()}}
 function totalBalance(){return state.free+state.bonus}
 function render(){
  document.getElementById("balance").textContent=totalBalance();
@@ -623,21 +657,16 @@ function render(){
  renderCollection();
  renderMarket();
  renderClub();
+ renderDraftShop();
+ renderLimits();
 }
 // ---------- coins ----------
 const M=1000000,B=1000*M;
-function sellValue(p){
- if(p.ovr<=116)return 15*M;
- if(p.ovr<=118)return 20*M;
- return {119:25*M,120:130*M,121:170*M,122:200*M,123:250*M}[p.ovr]||300*M;
-}
-function buyPrice(p){
- if(p.id==="elite_john_banana")return 5*B;
- if(p.id==="john_banana")return 3.5*B;
- if(p.pool==="A")return 3*B;
- if(p.pool==="B")return p.ovr<=119?1*B:p.ovr===120?1.7*B:p.ovr===121?2.3*B:3*B;
- return p.ovr<=115?200*M:p.ovr===116?300*M:p.ovr===117?400*M:500*M;
-}
+// Economy: an average pack sells for about 17M, well under the 40M price of a draft, so buying drafts cannot print coins.
+const SELL={115:4,116:5,117:7,118:9,119:20,120:30,121:45,122:65,123:200,124:300,127:800};
+const BUY={115:20,116:25,117:35,118:50,119:100,120:150,121:220,122:320,123:1200,124:1800,127:5000};
+function sellValue(p){return SELL[p.ovr]*M}
+function buyPrice(p){return BUY[p.ovr]*M}
 function formatCoins(n){return n>=B?+(n/B).toFixed(3)+"B":n>=M?+(n/M).toFixed(1)+"M":String(n)}
 function makeClickable(el,label,action){
  el.tabIndex=0;el.setAttribute("role","button");el.setAttribute("aria-label",label);
@@ -677,7 +706,18 @@ function drawCard(){
  el("cardNote").textContent=selling?(qty===1?"This is your only copy. Selling it locks this card again.":"Sells one copy."):coins<amount?`You need ${formatCoins(amount-coins)} more coins.`:`You will have ${formatCoins(coins-amount)} coins left.`;
  el("cardConfirm").textContent=selling?"SELL":"BUY";
  el("cardConfirm").disabled=selling?qty<1:coins<amount;
+ const spare=el("cardOneLeft");
+ spare.hidden=!(selling&&qty>1);
+ if(!spare.hidden)spare.textContent=`ONE LEFT (+${formatCoins((qty-1)*amount)})`;
  el("cardCancel").textContent=selling?"KEEP":"CANCEL";
+}
+function keepOne(e){
+ if(!cardAction||cardAction.mode!=="sell"||e.detail>1)return;
+ const p=PLAYERS.find(x=>x.id===cardAction.id),sold=(state.collection[p.id]||0)-1;
+ if(sold<1)return;
+ const earned=sold*sellValue(p);
+ state.collection[p.id]=1;state.coins=(state.coins||0)+earned;save();drawCard();
+ toast(`Sold ${sold} × ${p.name} for ${formatCoins(earned)}`);tone(760,.2,"triangle",.06);
 }
 function closeCard(){document.getElementById("cardOverlay").classList.remove("show");cardAction=null}
 function confirmCard(e){
@@ -702,10 +742,11 @@ function showBought(p){
 }
 // ---------- club (3-4-3) ----------
 const MIDS=["CM","CAM","CDM"];
+const DEFS=["CB","LB","RB"];
 const LINES=[
  [["lw",["LW"]],["st",["ST"]],["rw",["RW"]]],
  [["lm",["LM"]],["cm1",MIDS],["cm2",MIDS],["rm",["RM"]]],
- [["cb1",["CB"]],["cb2",["CB"]],["cb3",["CB"]]],
+ [["cb1",DEFS],["cb2",DEFS],["cb3",DEFS]],
  [["gk",["GK"]]]
 ];
 const SLOTS=Object.fromEntries(LINES.flat());
@@ -713,7 +754,7 @@ let picked=null,clubKey=""; // picked = {slot} or {card}
 const squadId=slot=>{const id=(state.squad||{})[slot];return id&&state.collection[id]?id:null};
 const slotOf=id=>Object.keys(SLOTS).find(s=>squadId(s)===id);
 const fits=(id,slot)=>SLOTS[slot].includes(PLAYERS.find(p=>p.id===id).pos);
-const slotLabel=slot=>SLOTS[slot].length>1?"CM":SLOTS[slot][0];
+const slotLabel=slot=>SLOTS[slot][0];
 function placePlayer(id,slot){
  picked=null;
  if(!state.collection[id]||!fits(id,slot)){toast(`That player cannot play at ${slotLabel(slot)}`);renderClub();return}
@@ -788,6 +829,16 @@ function renderClub(){
  document.getElementById("removeBtn").hidden=!(picked?.slot&&squadId(picked.slot));
 }
 let activeFilter="all";
+const winsLeft=k=>Math.max(0,DAILY_WINS-((state.used||{})[k]||0));
+const useWin=k=>{state.used={...state.used,[k]:((state.used||{})[k]||0)+1}};
+function renderLimits(){
+ const text=k=>winsLeft(k)?`${winsLeft(k)} of ${DAILY_WINS} rewards left today`:"All rewards claimed. Come back after the daily reset.";
+ for(const k of ["react","pen","video"])document.getElementById(k+"Left").textContent=text(k);
+ document.getElementById("watchBtn").disabled=!winsLeft("video");
+}
+const DRAFT_PACKS={1:40,5:190,10:360}; // millions
+const DAILY_WINS=3;
+const draftButtons=[...document.querySelectorAll(".draft-buy")];
 let gridKey="";
 function renderCollection(){
  const key=activeFilter+JSON.stringify(state.collection);
@@ -934,6 +985,7 @@ document.getElementById("removeBtn").addEventListener("click",()=>{if(picked?.sl
 acceptDrop(document.getElementById("bench"),id=>{const slot=slotOf(id);if(slot)removeFromSlot(slot)});
 document.getElementById("cardConfirm").addEventListener("click",confirmCard);
 document.getElementById("cardCancel").addEventListener("click",closeCard);
+document.getElementById("cardOneLeft").addEventListener("click",keepOne);
 document.addEventListener("keydown",e=>{if(e.key==="Escape")closeCard()});
 document.getElementById("openTenBtn").addEventListener("click",openTen);
 document.getElementById("closeMulti").addEventListener("click",closeTen);
@@ -950,7 +1002,7 @@ function beginRound(){
  const delay=1400+Math.random()*3200;
  game.timeout=setTimeout(()=>{if(!game.active)return;game.ready=true;game.start=performance.now();light.className="game-light ready";message.textContent="TAP NOW!";tone(700,.12,"sine",.04)},delay);
 }
-function startGame(){clearTimeout(game.timeout);game.success=0;game.active=false;game.ready=false;result.textContent="";updateAttempts();beginRound()}
+function startGame(){if(!winsLeft("react")){result.textContent="No rewards left today.";return}clearTimeout(game.timeout);game.success=0;game.active=false;game.ready=false;result.textContent="";updateAttempts();beginRound()}
 function hitGame(){
  if(!game.active)return;
  if(!game.ready){clearTimeout(game.timeout);game.active=false;light.className="game-light";message.textContent="FALSE START";result.textContent="Too early — retry this reaction.";tone(130,.25,"square");setTimeout(()=>{if(document.getElementById("minigame").classList.contains("active"))beginRound()},900);return}
@@ -960,7 +1012,7 @@ function hitGame(){
  light.className="game-light";message.textContent=ms<500?"SUCCESS":"TOO SLOW";
  setTimeout(()=>{if(game.success<3&&document.getElementById("minigame").classList.contains("active"))beginRound()},850);
 }
-function finishGame(){game.active=false;const reward=[2,3,4][Math.floor(Math.random()*3)];state.bonus+=reward;state.minigameWins++;save();light.className="game-light ready";message.textContent="CHALLENGE COMPLETE";result.textContent=`You earned ${reward} bonus drafts!`;startBtn.disabled=false;startBtn.textContent="PLAY AGAIN";tone(980,.5,"triangle",.07);toast(`+${reward} bonus drafts earned`)}
+function finishGame(){game.active=false;const reward=[2,3,4][Math.floor(Math.random()*3)];state.bonus+=reward;state.minigameWins++;useWin("react");save();light.className="game-light ready";message.textContent="CHALLENGE COMPLETE";result.textContent=`You earned ${reward} bonus drafts!`;startBtn.disabled=false;startBtn.textContent="PLAY AGAIN";tone(980,.5,"triangle",.07);toast(`+${reward} bonus drafts earned`)}
 light.addEventListener("pointerdown",hitGame);startBtn.addEventListener("click",startGame);
 const CODES=["JOHNBANANA","PACK10","WALKOUT","ULTIMATE124"];
 const CODE_REWARD=10;
@@ -969,7 +1021,7 @@ function drawDevCodes(){
  const used=state.redeemed||[];
  devCodes.innerHTML=CODES.map((c,i)=>`<div class="dev-code${used.includes(c)?" used":""}" style="animation-delay:${i*.12}s">${c}<small>${used.includes(c)?"REDEEMED":"+10 DRAFTS"}</small></div>`).join("");
 }
-function hideDevCodes(){picked=null;clubKey="";resetPenalty();devCodes.hidden=true;redeemMsg.textContent="";redeemInput.value=""}
+function hideDevCodes(){streak=0;picked=null;clubKey="";resetPenalty();devCodes.hidden=true;redeemMsg.textContent="";redeemInput.value=""}
 function unlockCodes(){
  drawDevCodes();devCodes.hidden=false;
  const u=document.getElementById("unlock");u.classList.remove("show");void u.offsetWidth;u.classList.add("show");
@@ -1027,8 +1079,11 @@ onEnterOrClick(signInName,document.getElementById("signInSave"),()=>{
 });
 showProfile();
 const zones=[...document.querySelectorAll(".zone")],keeper=document.getElementById("keeper"),penaltyBtn=document.getElementById("penaltyBtn"),penaltyResult=document.getElementById("penaltyResult");
-let shot=null,shotTaken=false;
+let shot=null,shotTaken=false,streak=0;
+function drawStreak(){document.querySelectorAll(".goal-pip").forEach((el,i)=>el.classList.toggle("done",i<streak))}
 function resetPenalty(){
+ if(streak>=3)streak=0;
+ drawStreak();
  shot=null;shotTaken=false;keeper.className="keeper";
  zones.forEach(z=>{z.className="zone";z.disabled=false;z.textContent=""});
  penaltyBtn.textContent="READY";penaltyBtn.disabled=true;penaltyResult.textContent="Choose a spot in the goal.";
@@ -1040,18 +1095,69 @@ zones.forEach(zone=>zone.addEventListener("click",()=>{
 penaltyBtn.addEventListener("click",()=>{
  if(shotTaken){resetPenalty();return}
  if(!shot)return;
+ if(!winsLeft("pen")){penaltyResult.textContent="No rewards left today.";return}
+ if(streak>=3)streak=0;
  shotTaken=true;
  const dive=Math.floor(Math.random()*3); // 0 left, 1 stays, 2 right
  keeper.className="keeper "+["left","","right"][dive];
  zones.forEach(z=>{z.classList.add(Number(z.dataset.col)===dive?"saved":"safe");z.disabled=true});
  const goal=Number(shot.dataset.col)!==dive;
  shot.textContent=goal?"GOAL!":"SAVED";
- penaltyBtn.textContent="SHOOT AGAIN";
- if(goal){
-  const reward=Math.random()<.5?2:3;state.bonus+=reward;save();
-  penaltyResult.textContent=`GOAL! You earned ${reward} bonus drafts!`;tone(980,.5,"triangle",.07);toast(`+${reward} bonus drafts earned`);
- }else{penaltyResult.textContent="Saved! No drafts this time.";tone(130,.3,"square")}
+ streak=goal?streak+1:0;drawStreak();
+ penaltyBtn.textContent=goal&&streak<3?"NEXT SHOT":"START AGAIN";
+ if(streak===3){
+  const reward=Math.random()<.5?2:3;state.bonus+=reward;useWin("pen");save();
+  penaltyResult.textContent=`3 IN A ROW! You earned ${reward} bonus drafts!`;tone(980,.5,"triangle",.07);toast(`+${reward} bonus drafts earned`);
+ }else if(goal){penaltyResult.textContent=`GOAL! ${streak} of 3.`;tone(760,.2,"triangle",.06)}
+ else{penaltyResult.textContent="Saved! Your streak restarts.";tone(130,.3,"square")}
 });
+// ---------- buy drafts with coins ----------
+function renderDraftShop(){draftButtons.forEach(b=>b.disabled=(state.coins||0)<DRAFT_PACKS[b.dataset.drafts]*M)}
+draftButtons.forEach(b=>b.addEventListener("click",()=>{
+ const n=Number(b.dataset.drafts),cost=DRAFT_PACKS[n]*M;
+ if((state.coins||0)<cost)return;
+ state.coins-=cost;state.bonus+=n;save();tone(760,.2,"triangle",.06);toast(`+${n} draft${n>1?"s":""} bought`);
+}));
+// ---------- watch a video for drafts ----------
+const VIDEOS=["alq.mp4","rerro.mp4","super.mp4","band.mp4"],VIDEO_REWARD=5;
+const video=document.getElementById("video"),videoOverlay=document.getElementById("videoOverlay"),videoPlay=document.getElementById("videoPlay"),videoStatus=document.getElementById("videoStatus"),videoBar=document.getElementById("videoBar"),videoReward=document.getElementById("videoReward");
+let lastVideo="",watching=false,watched=0;
+function playVideo(){const r=video.play();if(r)r.catch(()=>{videoPlay.textContent="PLAY"})}
+function startVideo(){
+ if(!winsLeft("video"))return;
+ clearConfetti();
+ const choices=VIDEOS.filter(v=>v!==lastVideo);
+ lastVideo=choices[Math.floor(Math.random()*choices.length)];
+ watching=true;watched=0;videoBar.style.width="0%";videoStatus.textContent="Loading…";videoPlay.disabled=false;videoPlay.textContent="PAUSE";
+ videoOverlay.classList.add("show");video.src=lastVideo;playVideo();
+}
+function stopVideo(){
+ watching=false;videoOverlay.classList.remove("show");
+ video.pause();video.removeAttribute("src");video.load();
+}
+const togglePlay=()=>{if(!watching||videoPlay.disabled)return;if(video.paused)playVideo();else video.pause()};
+video.addEventListener("play",()=>videoPlay.textContent="PAUSE");
+video.addEventListener("pause",()=>videoPlay.textContent="PLAY");
+video.addEventListener("timeupdate",()=>{
+ if(!watching||!isFinite(video.duration))return;
+ if(!video.seeking)watched=Math.max(watched,video.currentTime);
+ videoBar.style.width=(video.currentTime/video.duration*100)+"%";
+ videoStatus.textContent=`${Math.max(0,Math.ceil(video.duration-video.currentTime))}s left until your ${VIDEO_REWARD} drafts`;
+});
+video.addEventListener("seeking",()=>{if(watching&&video.currentTime>watched+1)video.currentTime=watched}); // no skipping ahead
+video.addEventListener("error",()=>{if(!watching)return;videoStatus.textContent="This video could not be loaded. No drafts were added.";videoPlay.disabled=true});
+video.addEventListener("ended",()=>{
+ if(!watching)return; // reward once
+ stopVideo();state.bonus+=VIDEO_REWARD;useWin("video");save();
+ videoReward.classList.remove("show");void videoReward.offsetWidth;videoReward.classList.add("show");
+ confetti("A",false);tone(660,.25,"triangle",.07);setTimeout(()=>tone(990,.5,"triangle",.07),200);
+ toast(`+${VIDEO_REWARD} bonus drafts earned`);
+});
+videoReward.addEventListener("animationend",e=>{if(e.animationName==="unlockFade")videoReward.classList.remove("show")});
+video.addEventListener("click",togglePlay);videoPlay.addEventListener("click",togglePlay);
+document.getElementById("watchBtn").addEventListener("click",startVideo);
+document.getElementById("videoClose").addEventListener("click",stopVideo);
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&watching)stopVideo()});
 function tick(){resetDaily();render();}setInterval(tick,1000);
 render();
 </script>
