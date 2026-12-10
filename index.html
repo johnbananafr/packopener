@@ -411,7 +411,7 @@ footer{color:#5f687d;text-align:center;font-size:10px;letter-spacing:.12em;margi
 </head>
 <body>
 <header class="topbar">
-  <div class="brand"><div class="crest" aria-hidden="true">JB</div><div> <span>BANANA</span><small>ULTIMATE DRAFT</small></div></div>
+  <div class="brand"><div class="crest" aria-hidden="true">JB</div><div>JOHN <span>BANANA</span><small>ULTIMATE DRAFT</small></div></div>
   <div class="balances"><div class="pill coins"><i class="coin" role="img" aria-label="Coins"></i><b id="coinBalance">0</b></div><div class="pill"><em style="font-style:normal">DRAFTS</em> <b id="balance" aria-label="Drafts available">20</b></div><button class="signin-btn" id="signInBtn" type="button">SIGN IN</button><button class="reset-btn" id="resetProgressBtn" type="button" title="Delete all saved game progress">RESET<span class="long"> PROGRESS</span></button></div>
 </header>
 <main class="shell">
@@ -427,7 +427,7 @@ footer{color:#5f687d;text-align:center;font-size:10px;letter-spacing:.12em;margi
   <section class="view active" id="draft">
     <div class="draft-layout">
       <div class="panel pack-panel" id="packPanel">
-        <div class="pack-label"> BANANA PLAYER PACK</div>
+        <div class="pack-label">JOHN BANANA PLAYER PACK</div>
         <div class="pack-sub">1 PLAYER PER PACK · 1 DRAFT EACH</div>
         <div class="stage">
           <div class="pack-glow"></div>
@@ -474,7 +474,7 @@ footer{color:#5f687d;text-align:center;font-size:10px;letter-spacing:.12em;margi
 
   <section class="view" id="collection">
     <div class="section-head"><div><h2>YOUR COLLECTION</h2><div class="sub" id="collectionSummary">0 players collected</div></div><div class="filters"><button class="filter active" data-filter="all">ALL</button><button class="filter" data-filter="C">POOL C</button><button class="filter" data-filter="B">POOL B</button><button class="filter" data-filter="A">POOL A</button></div></div>
-    <div class="meter"><span>DISCOVERED</span><div class="bar"><i id="collectionMeter" style="width:0%"></i></div><b id="collectionCount">0 / 23</b></div>
+    <div class="meter"><span>DISCOVERED</span><div class="bar"><i id="collectionMeter" style="width:0%"></i></div><b id="collectionCount">0 / 29</b></div>
     <div class="collection-grid" id="collectionGrid"></div>
   </section>
 
@@ -534,7 +534,7 @@ footer{color:#5f687d;text-align:center;font-size:10px;letter-spacing:.12em;margi
       <button class="game-action" id="watchBtn" type="button">&#9654; WATCH VIDEO</button>
     </div>
   </section>
-  <footer> BANANA • ULTIMATE DRAFT V1 • Progress saves automatically in this browser.</footer>
+  <footer>JOHN BANANA • ULTIMATE DRAFT V1 • Progress saves automatically in this browser.</footer>
 </main>
 
 <div class="walkout" id="walkout"><strong>WALKOUT!</strong><span id="walkoutSub">POOL A • ELITE PLAYER</span><div class="teaser"><b id="walkoutPos"></b><b id="walkoutOvr"></b></div></div>
@@ -610,7 +610,13 @@ const PLAYERS = [
  {id:"phonk_cat",name:"PHONK CAT",ovr:115,pos:"LB",pool:"C",art:"phonkcat.png"},
  {id:"pig",name:"PIG",ovr:123,pos:"CM",pool:"A",art:"pig.png"},
  {id:"prime_dog",name:"PRIME DOG",ovr:123,pos:"RW",pool:"A",art:"primedog.png"},
- {id:"elite_john_banana",name:"ELITE JOHN BANANA",ovr:127,pos:"ST",pool:"A",art:"elitejohnbanana.png",legendary:true,weight:0.1}
+ {id:"elite_john_banana",name:"ELITE JOHN BANANA",ovr:127,pos:"ST",pool:"A",art:"elitejohnbanana.png",legendary:true,weight:0.1},
+ {id:"fishdinho",name:"FISHDINHO",ovr:118,pos:"RW",pool:"C",art:"fishdinho.png"},
+ {id:"squidward",name:"SQUIDWARD",ovr:122,pos:"LW",pool:"B",art:"squidward.png"},
+ {id:"pointman",name:"POINTMAN",ovr:121,pos:"RM",pool:"B",art:"pointman.png"},
+ {id:"beeguy",name:"BEEGUY",ovr:118,pos:"RW",pool:"C",art:"beeguy.png"},
+ {id:"popo",name:"POPO",ovr:117,pos:"LM",pool:"C",art:"popo.png"},
+ {id:"this_guy",name:"THIS GUY",ovr:116,pos:"ST",pool:"C",art:"thisguy.png"}
 ];
 const KEY="jb_ultimate_draft_v1";
 const DAILY=20;
